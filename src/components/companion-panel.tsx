@@ -202,7 +202,7 @@ const CompanionPanel = ({ book, chapter }: Props) => {
                 if (e.key === "Enter" && !e.shiftKey) ask(e);
               }}
               placeholder={passage ? "What do you want to know about these lines?" : "Ask about this chapter…"}
-              className="w-full resize-none rounded-xl border border-line bg-white px-3 py-2 text-[15px] focus:outline-none focus:ring-2 focus:ring-amber"
+              className="w-full resize-none rounded-xl border border-line bg-white px-3 py-2 text-[15px] focus:outline-none"
             />
             <div className="flex items-center gap-3">
               <span className="flex-1 text-xs text-muted">{remaining !== null && `${remaining} left today`}</span>

@@ -283,7 +283,7 @@ const ChapterText = ({ book, chapter, blocks }: Props) => {
           </label>
           <textarea
             id="note-text"
-            className="mt-1 w-full min-h-24 rounded-lg border border-line bg-white/70 p-2.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-amber"
+            className="mt-1 w-full min-h-24 rounded-lg border border-line bg-white/70 p-2.5 text-[15px] text-ink focus:outline-none"
             value={noteText}
             onChange={(e) => setNoteText(e.target.value)}
             placeholder="What did this make you think?"

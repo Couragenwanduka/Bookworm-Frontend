@@ -34,7 +34,7 @@ const AuthForm = ({ mode }: { mode: Mode }) => {
     router.refresh();
   };
 
-  const field = "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-amber";
+  const field = "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-ink focus:outline-none";
 
   return (
     <form onSubmit={submit} className="bg-card text-ink rounded-2xl p-7 sm:p-9 shadow-[0_24px_50px_rgba(0,0,0,0.4)]" noValidate>
