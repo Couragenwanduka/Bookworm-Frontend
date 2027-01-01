@@ -83,7 +83,7 @@ const Aisle = ({ title, blurb, books, onWalk }: { title: string; blurb: string; 
   <section className="mt-8">
     <div className="flex items-baseline justify-between gap-4 mb-3">
       <h2 className="font-serif text-xl font-semibold">
-        {title} <span className="font-sans text-sm font-normal text-muted ml-2">{blurb}</span>
+        {title} <span className="block sm:inline font-sans text-sm font-normal text-muted sm:ml-2">{blurb}</span>
       </h2>
       {onWalk && books.length > 0 && (
         <button type="button" onClick={onWalk} className="text-sm text-muted hover:text-ink inline-flex items-center gap-1 whitespace-nowrap">

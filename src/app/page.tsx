@@ -74,7 +74,7 @@ const Home = () => (
               the lines you love, and ask a companion when you lose the thread.
             </p>
             <HeroActions />
-            <p className="text-sm text-sky/70 mt-4">Free. No account needed to start reading.</p>
+            <p className="text-sm text-sky/70 mt-4">Free, always. A library card opens every book.</p>
           </div>
           <ReaderPreview />
         </div>

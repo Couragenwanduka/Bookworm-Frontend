@@ -54,6 +54,9 @@ export async function signOut(): Promise<{ unsent: boolean }> {
 
 /** Confirms the stored account with the server when the app opens. */
 export async function checkSession() {
+  // Someone who never signed in here has no session to confirm; asking would
+  // only log a 401 in the console on every page.
+  if (!(await db.meta.get("account"))) return;
   try {
     const res = await fetch("/api/me", { credentials: "same-origin" });
     if (res.status === 401) {
