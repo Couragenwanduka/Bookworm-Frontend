@@ -43,19 +43,67 @@ function splitLong(sentence: string, max: number): string[] {
   return out;
 }
 
+type VoiceLike = { name: string; lang: string; localService?: boolean };
+
+export type VoiceTier = "natural" | "enhanced" | "standard" | "novelty";
+
+// macOS ships joke voices and the robotic Eloquence set; nobody wants a novel in them.
+const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+
+/** How good a voice is likely to sound, judged by its name. */
+export function voiceTier(v: VoiceLike): VoiceTier {
+  if (NOVELTY.test(v.name)) return "novelty";
+  if (/natural|neural|premium|online|google|siri/i.test(v.name)) return "natural";
+  if (/enhanced/i.test(v.name)) return "enhanced";
+  return "standard";
+}
+
+const ACCENTS: Record<string, string> = {
+  "en-gb": "British",
+  "en-us": "American",
+  "en-au": "Australian",
+  "en-ie": "Irish",
+  "en-in": "Indian",
+  "en-za": "South African",
+  "en-nz": "New Zealand",
+  "en-ca": "Canadian",
+  "en-sc": "Scottish",
+};
+
+/** "en-GB" reads as "British". */
+export function accentOf(lang: string): string {
+  return ACCENTS[lang.toLowerCase().replace("_", "-")] ?? "English";
+}
+
+/** A voice's name without the browser's "(English (United Kingdom))" suffix. */
+export function voiceLabel(v: VoiceLike): string {
+  return v.name.replace(/\s*\((?:English|en)[^)]*\)+\s*$/i, "").replace(/^(Microsoft|Google)\s+/i, "$1 ").trim();
+}
+
+const TIER_SCORE: Record<VoiceTier, number> = { natural: 30, enhanced: 20, standard: 10, novelty: 0 };
+
+function score(v: VoiceLike): number {
+  let s = TIER_SCORE[voiceTier(v)];
+  if (/samantha|daniel|serena|arthur|martha|ava|zoe|jamie|kate|oliver/i.test(v.name)) s += 3;
+  if (/en[-_]gb/i.test(v.lang)) s += 1;
+  return s;
+}
+
+/** English voices, best first. */
+export function rankVoices<T extends VoiceLike>(voices: T[]): T[] {
+  return voices.filter((v) => v.lang.toLowerCase().startsWith("en")).sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+}
+
 /** Picks the most natural-sounding English voice the browser offers. */
-export function bestVoice(voices: { name: string; lang: string; localService?: boolean }[]): number {
+export function bestVoice(voices: VoiceLike[]): number {
   let best = -1;
   let bestScore = -1;
   voices.forEach((v, i) => {
     if (!v.lang.toLowerCase().startsWith("en")) return;
-    let score = 1;
-    if (/natural|neural|premium|enhanced/i.test(v.name)) score += 4;
-    if (/google|samantha|daniel|serena|arthur|martha/i.test(v.name)) score += 2;
-    if (/en[-_]gb/i.test(v.lang)) score += 1;
-    if (score > bestScore) {
+    const s = score(v);
+    if (s > bestScore) {
       best = i;
-      bestScore = score;
+      bestScore = s;
     }
   });
   return best;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestVoice, speechChunks } from "../speech";
+import { accentOf, bestVoice, rankVoices, speechChunks, voiceLabel, voiceTier } from "../speech";
 
 describe("speechChunks", () => {
   it("keeps short paragraphs whole", () => {
@@ -37,5 +37,33 @@ describe("bestVoice", () => {
     ];
     expect(bestVoice(voices)).toBe(2);
     expect(bestVoice([{ name: "Thomas", lang: "fr-FR" }])).toBe(-1);
+  });
+});
+
+describe("voices", () => {
+  const voices = [
+    { name: "Bubbles", lang: "en-US" },
+    { name: "Karen", lang: "en-AU" },
+    { name: "Daniel", lang: "en-GB" },
+    { name: "Thomas", lang: "fr-FR" },
+    { name: "Ava (Premium)", lang: "en-US" },
+    { name: "Eddy (English (United Kingdom))", lang: "en-GB" },
+  ];
+
+  it("ranks natural voices first, novelty last, and drops other languages", () => {
+    expect(rankVoices(voices).map((v) => v.name)).toEqual(["Ava (Premium)", "Daniel", "Karen", "Eddy (English (United Kingdom))", "Bubbles"]);
+  });
+
+  it("sorts voices into tiers", () => {
+    expect(voiceTier({ name: "Google UK English Female", lang: "en-GB" })).toBe("natural");
+    expect(voiceTier({ name: "Samantha (Enhanced)", lang: "en-US" })).toBe("enhanced");
+    expect(voiceTier({ name: "Samantha", lang: "en-US" })).toBe("standard");
+    expect(voiceTier({ name: "Grandpa (English (United States))", lang: "en-US" })).toBe("novelty");
+  });
+
+  it("names accents and tidies labels", () => {
+    expect(accentOf("en-IE")).toBe("Irish");
+    expect(accentOf("en_GB")).toBe("British");
+    expect(voiceLabel({ name: "Reed (English (United Kingdom))", lang: "en-GB" })).toBe("Reed");
   });
 });

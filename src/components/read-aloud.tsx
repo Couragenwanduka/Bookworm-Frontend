@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { bestVoice, speechChunks } from "@/lib/speech";
+import { speechChunks, voiceLabel, voiceTier } from "@/lib/speech";
+import { pickVoice, setListenPrefs, useListenPrefs, useVoices } from "@/lib/voices";
 import Icon from "./icons";
 
 const RATES = [0.8, 1, 1.25, 1.5];
-const RATE_KEY = "bw-read-rate";
-const VOICE_KEY = "bw-read-voice";
 
 type Status = "idle" | "playing" | "paused" | "done";
 
@@ -19,34 +18,6 @@ const useSupported = () =>
     () => false,
   );
 
-/** English voices, which load after the page in some browsers. */
-function useVoices(): SpeechSynthesisVoice[] {
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  useEffect(() => {
-    if (!supported()) return;
-    const load = () => setVoices(speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en")));
-    load();
-    speechSynthesis.addEventListener("voiceschanged", load);
-    return () => speechSynthesis.removeEventListener("voiceschanged", load);
-  }, []);
-  return voices;
-}
-
-function stored(key: string): string | null {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-function store(key: string, value: string) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Private mode: the choice lasts for this page.
-  }
-}
-
 const blocks = () => [...document.querySelectorAll<HTMLElement>(".prose-book [data-block]")];
 
 /** Reads the chapter out loud with the browser's own voices, a paragraph at a time. */
@@ -56,12 +27,11 @@ const ReadAloud = ({ nextHref }: { nextHref: string | null }) => {
   const [status, setStatus] = useState<Status>("idle");
   const [index, setIndex] = useState(0);
   const [total, setTotal] = useState(0);
-  const [rate, setRate] = useState(() => Number(stored(RATE_KEY)) || 1);
-  const [voiceName, setVoiceName] = useState<string | null>(() => stored(VOICE_KEY));
+  const { rate, pitch, voice: voiceName } = useListenPrefs();
   // Bumped whenever playback restarts, so events from cancelled speech are ignored.
   const run = useRef(0);
 
-  const voice = voices.find((v) => v.name === voiceName) ?? voices[bestVoice(voices)];
+  const voice = pickVoice(voices, voiceName);
 
   const mark = (i: number | null) => {
     for (const el of document.querySelectorAll(".prose-book .speaking")) el.classList.remove("speaking");
@@ -90,6 +60,7 @@ const ReadAloud = ({ nextHref }: { nextHref: string | null }) => {
       pieces.forEach((text, n) => {
         const u = new SpeechSynthesisUtterance(text);
         u.rate = opts.rate ?? rate;
+        u.pitch = pitch;
         const v = opts.voice ?? voice;
         if (v) {
           u.voice = v;
@@ -188,8 +159,7 @@ const ReadAloud = ({ nextHref }: { nextHref: string | null }) => {
                     type="button"
                     aria-pressed={rate === r}
                     onClick={() => {
-                      setRate(r);
-                      store(RATE_KEY, String(r));
+                      setListenPrefs({ rate: r });
                       speakFrom(index, { rate: r });
                     }}
                     className={`rounded-full px-2 py-1 text-xs tabular-nums ${rate === r ? "bg-amber text-ink" : "text-sky hover:text-cream"}`}
@@ -205,20 +175,24 @@ const ReadAloud = ({ nextHref }: { nextHref: string | null }) => {
                     value={voice?.name ?? ""}
                     onChange={(e) => {
                       const v = voices.find((x) => x.name === e.target.value);
-                      setVoiceName(e.target.value);
-                      store(VOICE_KEY, e.target.value);
+                      setListenPrefs({ voice: e.target.value });
                       speakFrom(index, { voice: v });
                     }}
                     className="max-w-40 rounded-md bg-white/10 px-2 py-1 text-cream"
                   >
-                    {voices.map((v) => (
-                      <option key={v.name} value={v.name} className="text-ink">
-                        {v.name.replace(/\s*\(.*\)$/, "")}
-                      </option>
-                    ))}
+                    {voices
+                      .filter((v) => voiceTier(v) !== "novelty" || v.name === voice?.name)
+                      .map((v) => (
+                        <option key={v.name} value={v.name} className="text-ink">
+                          {voiceLabel(v)}
+                        </option>
+                      ))}
                   </select>
                 </label>
               )}
+              <Link href="/settings#listen" aria-label="Voice settings" title="More voices and settings" className="listen-btn hidden md:grid">
+                <Icon name="settings" size={18} />
+              </Link>
             </>
           )}
           <button type="button" aria-label="Close read aloud" onClick={stop} className="listen-btn">
