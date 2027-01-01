@@ -10,10 +10,11 @@ const CompanionButton = () => {
       type="button"
       aria-expanded={open}
       onClick={() => openCompanion()}
-      className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-sm text-cream hover:bg-white/10"
+      title="Ask the companion"
+      className={`reader-btn wide${open ? " on" : ""}`}
     >
       <Icon name="sparkles" size={17} />
-      <span className="hidden sm:inline">Companion</span>
+      <span className="hidden lg:inline">Companion</span>
     </button>
   );
 };

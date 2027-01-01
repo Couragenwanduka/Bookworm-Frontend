@@ -121,10 +121,11 @@ const ReadAloud = ({ nextHref }: { nextHref: string | null }) => {
         type="button"
         onClick={open ? stop : start}
         aria-pressed={open}
-        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm ${open ? "border-amber/60 bg-amber/15 text-cream" : "border-white/20 text-cream hover:bg-white/10"}`}
+        title={open ? "Stop listening" : "Listen"}
+        className={`reader-btn wide${open ? " on" : ""}`}
       >
         <Icon name="listen" size={17} />
-        <span className="hidden sm:inline">{open ? "Stop listening" : "Listen"}</span>
+        <span className="hidden lg:inline">{open ? "Stop" : "Listen"}</span>
       </button>
 
       {open && (
