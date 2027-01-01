@@ -11,6 +11,7 @@ export type ReaderTheme = "paper" | "sepia" | "night";
 export type ReaderSpacing = "cozy" | "airy";
 export type ReaderAlign = "left" | "justify";
 export type ReaderFont = "serif" | "sans";
+export type ReaderLayout = "pages" | "scroll";
 
 export type ReaderPrefs = {
   size: ReadingSize;
@@ -18,11 +19,12 @@ export type ReaderPrefs = {
   spacing: ReaderSpacing;
   align: ReaderAlign;
   font: ReaderFont;
+  layout: ReaderLayout;
   /** Minutes a day. */
   goal: number;
 };
 
-export const DEFAULT_PREFS: ReaderPrefs = { size: "m", theme: "paper", spacing: "airy", align: "left", font: "serif", goal: 20 };
+export const DEFAULT_PREFS: ReaderPrefs = { size: "m", theme: "paper", spacing: "airy", align: "left", font: "serif", layout: "pages", goal: 20 };
 
 const KEY = "bw-reader";
 const OLD_SIZE_KEY = "bw-reading-size";
@@ -53,6 +55,7 @@ function apply(p: ReaderPrefs) {
   d.spacing = p.spacing;
   d.align = p.align;
   d.readerFont = p.font;
+  d.layout = p.layout;
 }
 
 /** Puts the saved look on <html>. Called once when the app starts. */

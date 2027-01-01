@@ -7,6 +7,7 @@ import CompanionButton from "@/components/companion-button";
 import CompanionPanel from "@/components/companion-panel";
 import { ReaderSkeleton } from "@/components/loading";
 import ReadAloud from "@/components/read-aloud";
+import ReaderBody from "@/components/reader-body";
 import ReaderChrome from "@/components/reader-chrome";
 import { type Block, getBook, getChapter, parseId } from "@/lib/api";
 import { byline, readingMinutes } from "@/lib/look";
@@ -76,6 +77,7 @@ const Reading = async ({ params }: { params: Params }) => {
         }
       />
 
+      <ReaderBody prevHref={prev ? href(prev) : null} nextHref={next ? href(next) : null}>
       <main className="reader-page">
         <header className="text-center mb-10">
           <p className="text-xs uppercase tracking-[0.22em] text-[var(--r-muted)]">
@@ -113,6 +115,7 @@ const Reading = async ({ params }: { params: Params }) => {
           }
         />
       </main>
+      </ReaderBody>
 
       <CompanionPanel
         book={{ id: book.id, title: book.title }}

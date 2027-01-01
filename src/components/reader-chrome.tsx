@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { holdAmbience } from "@/lib/ambience";
+import type { Progress } from "@/lib/reader-nav";
 import { useReaderPrefs } from "@/lib/reading-size";
 import { trackReading, useMinutesToday } from "@/lib/reading-time";
 import GoalRing from "./goal-ring";
@@ -32,7 +33,8 @@ const WPM = 230;
 
 const ReaderChrome = ({ bookId, bookTitle, chapterTitle, position, chapterCount, words, prevHref, nextHref, actions }: Props) => {
   const router = useRouter();
-  const { goal } = useReaderPrefs();
+  const { goal, layout } = useReaderPrefs();
+  const paged = layout === "pages";
   const minutes = useMinutesToday();
   const [hidden, setHidden] = useState(false);
   const [focus, setFocus] = useState(false);
@@ -42,6 +44,18 @@ const ReaderChrome = ({ bookId, bookTitle, chapterTitle, position, chapterCount,
   useEffect(() => holdAmbience(), []);
 
   useEffect(() => {
+    const onProgress = (e: Event) => setDone((e as CustomEvent<Progress>).detail.done);
+    const onToggle = () => setFocus((f) => !f);
+    window.addEventListener("reader:progress", onProgress);
+    window.addEventListener("reader:toggle-chrome", onToggle);
+    return () => {
+      window.removeEventListener("reader:progress", onProgress);
+      window.removeEventListener("reader:toggle-chrome", onToggle);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paged) return;
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
@@ -55,23 +69,23 @@ const ReaderChrome = ({ bookId, bookTitle, chapterTitle, position, chapterCount,
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [paged]);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowRight" && nextHref) router.push(nextHref);
-      else if (e.key === "ArrowLeft" && prevHref) router.push(prevHref);
+      if (!paged && e.key === "ArrowRight" && nextHref) router.push(nextHref);
+      else if (!paged && e.key === "ArrowLeft" && prevHref) router.push(prevHref);
       else if (e.key === "f") setFocus((f) => !f);
       else if (e.key === "Escape") setFocus(false);
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [nextHref, prevHref, router]);
+  }, [nextHref, prevHref, router, paged]);
 
   const left = Math.max(0, Math.ceil((words * (1 - done)) / WPM));
-  const away = hidden || focus;
+  const away = (hidden && !paged) || focus;
 
   return (
     <>

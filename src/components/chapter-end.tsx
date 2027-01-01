@@ -22,7 +22,7 @@ type Props = {
 };
 
 const ChapterEnd = ({ bookId, chapterTitle, position, chapterCount, minutes, prevHref, next, teaser }: Props) => {
-  const { goal } = useReaderPrefs();
+  const { goal, layout } = useReaderPrefs();
   const today = useMinutesToday();
   const streak = useSyncExternalStore(() => () => {}, () => goalStreak(goal), () => 0);
   const met = today >= goal;
@@ -88,7 +88,7 @@ const ChapterEnd = ({ bookId, chapterTitle, position, chapterCount, minutes, pre
         </Link>
       </div>
       <p className="text-center text-xs text-[var(--r-muted)] mt-6 hidden sm:block">
-        Tip: <kbd>←</kbd> <kbd>→</kbd> turn chapters, <kbd>F</kbd> for focus.
+        Tip: <kbd>←</kbd> <kbd>→</kbd> turn {layout === "pages" ? "pages" : "chapters"}, <kbd>F</kbd> for focus{layout === "pages" ? ", tap the middle to hide the bar" : ""}.
       </p>
     </section>
   );

@@ -994,6 +994,108 @@ html[data-reader-font="sans"] .reader .prose-book h3 {
   background: var(--r-card);
 }
 
+/* Paged layout: the chapter flows into screen-sized columns */
+html[data-layout="pages"] .reader {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.pager {
+  position: fixed;
+  inset: 60px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  transition: top 0.3s ease;
+}
+.reader-bar.away ~ .pager {
+  top: 0;
+}
+.pager-flow {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: min(100% - 40px, 660px);
+  margin: 28px auto 0;
+  overflow: hidden;
+  column-fill: auto;
+  touch-action: pan-y;
+}
+@media (min-width: 1100px) {
+  .pager-flow {
+    width: min(100% - 96px, 1240px);
+    margin-top: 36px;
+  }
+}
+.pager.spread::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 72px;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(transparent, var(--r-line) 15%, var(--r-line) 85%, transparent);
+  pointer-events: none;
+}
+.pager .reader-page {
+  max-width: none;
+  padding: 0;
+}
+.pager .reader-page > header {
+  margin-bottom: 2rem;
+}
+.pager .prose-book p {
+  orphans: 2;
+  widows: 2;
+}
+.pager .prose-book p:first-child,
+.pager .prose-book > :first-child {
+  margin-top: 0;
+}
+.pager .chapter-end {
+  break-before: column;
+  margin-top: 0;
+  padding-top: 8px;
+}
+.pager .end-card,
+.pager .next-card,
+.pager .prose-book blockquote,
+.pager .prose-book h3 {
+  break-inside: avoid;
+}
+.pager .prose-book h3 {
+  break-after: avoid;
+}
+.pager-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 14px;
+}
+.pager-foot button:disabled {
+  opacity: 0.3;
+}
+.pager-dots {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--r-line);
+  overflow: hidden;
+}
+.pager-dots span {
+  display: block;
+  height: 100%;
+  background: var(--r-accent);
+  transition: width 0.3s ease;
+}
+html[data-layout="pages"] .reader-progress {
+  display: none;
+}
+html[data-layout="pages"] .focus-exit {
+  top: 12px;
+  bottom: auto;
+}
+
 /* End of chapter */
 .chapter-end {
   margin-top: 72px;
@@ -1018,7 +1120,9 @@ a.next-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .reader-bar,
   .next-card,
-  .reader {
+  .reader,
+  .pager,
+  .pager-dots span {
     transition: none;
   }
   .eq i {

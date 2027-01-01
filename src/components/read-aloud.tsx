@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { speechChunks, voiceLabel, voiceTier } from "@/lib/speech";
+import { reveal } from "@/lib/reader-nav";
 import { pickVoice, setListenPrefs, useListenPrefs, useVoices } from "@/lib/voices";
 import Icon from "./icons";
 
@@ -38,7 +39,7 @@ const ReadAloud = ({ nextHref }: { nextHref: string | null }) => {
     if (i === null) return;
     const el = blocks()[i];
     el?.classList.add("speaking");
-    el?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (el) reveal(el);
   };
 
   const speakFrom = (start: number, opts: { rate?: number; voice?: SpeechSynthesisVoice } = {}) => {
@@ -80,7 +81,10 @@ const ReadAloud = ({ nextHref }: { nextHref: string | null }) => {
   // Start at the first paragraph on screen, so it picks up where the eye is.
   const start = () => {
     const all = blocks();
-    const top = all.findIndex((el) => el.getBoundingClientRect().bottom > 90);
+    const top = all.findIndex((el) => {
+      const r = el.getBoundingClientRect();
+      return r.bottom > 90 && r.right > 0 && r.left < window.innerWidth;
+    });
     speakFrom(Math.max(0, top));
   };
 

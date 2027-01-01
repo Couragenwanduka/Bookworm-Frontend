@@ -46,6 +46,7 @@ const ReaderLook = () => {
           </button>
         ))}
       </div>
+      <Choice label="Layout" value={p.layout} onPick={(layout) => setReaderPrefs({ layout })} options={[{ id: "pages", name: "Pages" }, { id: "scroll", name: "Scroll" }]} />
       <Choice
         label="Text size"
         value={p.size}
