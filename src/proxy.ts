@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// Reading, the shelf, the notebook and the reading room need a library card.
-// The landing page, the stacks and book pages stay open to browse. This only
+// Reading, the shelf, the notebook, the reading room and settings need a
+// library card. The landing page, the stacks and book pages stay open. This only
 // checks that a session cookie exists; the API checks that it is valid.
 export function proxy(request: NextRequest) {
   if (request.cookies.get("bw_session")?.value) return NextResponse.next();
@@ -14,5 +14,11 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/room", "/shelf", "/notebook", "/books/:id/read/:path*"],
+  matcher: [
+    "/room",
+    "/shelf",
+    "/notebook",
+    "/settings",
+    "/books/:id/read/:path*",
+  ],
 };
