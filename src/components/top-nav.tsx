@@ -6,59 +6,52 @@ import AccountMenu from "./account-menu";
 import Icon, { type IconName } from "./icons";
 import LogoMark from "./logo";
 
-const DRAWERS: { href: string; label: string; icon: IconName }[] = [
+const ROOMS: { href: string; label: string; icon: IconName }[] = [
   { href: "/room", label: "Reading room", icon: "armchair" },
-  { href: "/stacks", label: "The stacks", icon: "stacks" },
+  { href: "/stacks", label: "Stacks", icon: "stacks" },
   { href: "/shelf", label: "My shelf", icon: "bookcase" },
   { href: "/notebook", label: "Notebook", icon: "notebook" },
-  { href: "/settings", label: "Settings", icon: "settings" },
 ];
 
-/** The library's rooms as a card-catalogue cabinet: the room you are in is the drawer pulled out. */
+/** The library's rooms in one slim bar across the top. */
 const TopNav = () => {
   const path = usePathname();
+  const isOn = (href: string) => path === href || path.startsWith(`${href}/`);
   return (
-    <header className="cabinet">
-      <div className="cabinet-inner">
-        <Link href="/" className="flex items-center gap-2.5 font-serif text-[21px] font-semibold text-cream shrink-0">
-          <LogoMark size={26} className="text-amber" />
-          <span className="hidden sm:inline lg:hidden xl:inline">Bookworm</span>
+    <header className="topnav wall">
+      <div className="topnav-inner">
+        <Link href="/" className="flex items-center gap-2.5 font-serif text-xl font-semibold text-cream shrink-0">
+          <LogoMark size={24} className="text-amber" />
+          <span className="hidden md:inline">Bookworm</span>
         </Link>
 
-        <nav className="drawers" aria-label="Library">
-          {DRAWERS.map((d) => {
-            const on = path === d.href || path.startsWith(`${d.href}/`);
-            const iconOnly = d.href === "/settings";
-            return (
-              <Link
-                key={d.href}
-                href={d.href}
-                aria-current={on ? "page" : undefined}
-                aria-label={d.label}
-                title={d.label}
-                className={`drawer${on ? " on" : ""}`}
-              >
-                <span className="plate">
-                  <Icon name={d.icon} size={15} />
-                  {!iconOnly && <span className="drawer-label">{d.label}</span>}
-                </span>
-                <span className="knob" aria-hidden />
-              </Link>
-            );
-          })}
+        <nav className="topnav-links" aria-label="Library">
+          {ROOMS.map((r) => (
+            <Link key={r.href} href={r.href} aria-current={isOn(r.href) ? "page" : undefined} className={`topnav-link${isOn(r.href) ? " on" : ""}`}>
+              <Icon name={r.icon} size={18} />
+              <span>{r.label}</span>
+            </Link>
+          ))}
         </nav>
 
-        <form action="/stacks" role="search" className="slip">
-          <label htmlFor="slip-q" className="slip-label">
-            Call slip
+        <form action="/stacks" role="search" className="topnav-search">
+          <Icon name="search" size={16} />
+          <label htmlFor="nav-q" className="sr-only">
+            Search the library
           </label>
-          <input id="slip-q" name="q" placeholder="Title or author…" autoComplete="off" />
-          <button type="submit" aria-label="Search the library">
-            <Icon name="search" size={17} />
-          </button>
+          <input id="nav-q" name="q" placeholder="Search titles or authors" autoComplete="off" />
         </form>
 
-        <div className="shrink-0 ml-auto xl:ml-0">
+        <div className="flex items-center gap-1 shrink-0 ml-auto lg:ml-0">
+          <Link
+            href="/settings"
+            aria-label="Settings"
+            title="Settings"
+            aria-current={isOn("/settings") ? "page" : undefined}
+            className={`topnav-link icon${isOn("/settings") ? " on" : ""}`}
+          >
+            <Icon name="settings" size={18} />
+          </Link>
           <AccountMenu />
         </div>
       </div>
