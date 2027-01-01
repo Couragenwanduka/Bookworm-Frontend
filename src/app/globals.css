@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #192e32;
+  --ink2: #243f46;
+  --muted: #54838f;
+  --sky: #a0c6d0;
+  --paper: #fbf4e6;
+  --card: #fffcf5;
+  --line: #e8dcc4;
+  --amber: #ffc25e;
+  --amber-ink: #8c5f16;
+  --amber-soft: #fff1d6;
+  --cream: #f5efe3;
+  --page-ink: #2a2118;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-muted: var(--muted);
+  --color-sky: var(--sky);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-soft: var(--amber-soft);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-literata);
+}
+
+body {
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The reading room: a teal wall lit by a lamp. */
+.wall {
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 8%, rgba(255, 194, 94, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 100%, rgba(255, 194, 94, 0.08), transparent 70%),
+    linear-gradient(#1c3338, #142629);
+  background-attachment: fixed;
+  color: var(--cream);
+}
+
+/* Bookcase */
+.case {
+  background: linear-gradient(90deg, #4a3217, #5b3d1b 6%, #3d2912 50%, #5b3d1b 94%, #4a3217);
+  padding: 18px 18px 0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+.bay {
+  background: linear-gradient(#2a1c0d, #3a2712);
+  padding: 18px 20px 0;
+  box-shadow: inset 0 12px 20px rgba(0, 0, 0, 0.45);
+}
+.plank {
+  height: 18px;
+  background: linear-gradient(#9a6a2a, #7a5020 45%, #5b3b17);
+  border-radius: 2px;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 230, 180, 0.35);
+  position: relative;
+}
+.plank::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 10px;
+  background: linear-gradient(rgba(0, 0, 0, 0.28), transparent);
+}
+
+/* A book standing on the shelf */
+.spine {
+  position: relative;
+  border-radius: 3px 3px 1px 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: none;
+  box-shadow:
+    inset -3px 0 0 rgba(0, 0, 0, 0.18),
+    inset 3px 0 0 rgba(255, 255, 255, 0.08),
+    0 2px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+.spine:hover,
+.spine:focus-visible {
+  transform: translateY(-10px);
+}
+.spine .title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-literata), serif;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: calc(100% - 44px);
+  letter-spacing: 0.02em;
+}
+.spine .title.wrap {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.spine::before,
+.spine::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.55;
+}
+.spine::before {
+  top: 14px;
+}
+.spine::after {
+  bottom: 14px;
+}
+
+.bookend {
+  width: 16px;
+  height: 70px;
+  background: linear-gradient(90deg, #c99536, #ffc25e 40%, #b07e25);
+  border-radius: 3px 3px 0 0;
+  flex: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* A face-out cover */
+.face {
+  border-radius: 3px 8px 8px 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 16px;
+  font-family: var(--font-literata), serif;
+  box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.15), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* The reading desk and page */
+.desk {
+  background: linear-gradient(#6b4a22, #4a3217);
+  box-shadow: inset 0 14px 20px rgba(0, 0, 0, 0.35);
+}
+.sheet {
+  background: linear-gradient(90deg, #f7eedb, #fbf4e6 12%, #fbf4e6 88%, #f3e8d0);
+  color: var(--page-ink);
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.45), 0 0 0 10px #5a3d1a;
+}
+.prose-book p {
+  font-family: var(--font-literata), serif;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  text-align: justify;
+  hyphens: auto;
+  text-indent: 1.5em;
+  margin-top: 0.35em;
+}
+.prose-book h3 + p,
+.prose-book p.first {
+  text-indent: 0;
+}
+.prose-book p.first::first-letter {
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.85;
+  margin: 0.08em 0.1em 0 0;
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+.prose-book blockquote {
+  margin: 1em 1.5em;
+  font-style: italic;
+}
+.prose-book blockquote p {
+  text-indent: 0;
+}
+.prose-book h3 {
+  font-family: var(--font-literata), serif;
+  font-weight: 600;
+  text-align: center;
+  margin: 1.4em 0 0.6em;
+}
+
+.ribbon {
+  position: absolute;
+  right: 28px;
+  top: -10px;
+  width: 22px;
+  height: 130px;
+  background: #b3261e;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .spine:hover,
+  .spine:focus-visible {
+    transform: none;
+  }
+}
