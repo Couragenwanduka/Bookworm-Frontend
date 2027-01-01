@@ -60,6 +60,13 @@ npm install
 npm run dev                      # http://localhost:3000
 ```
 
+## Deploy
+
+On Vercel's free Hobby plan: import this repo as a project named
+`bookworm-reading-room`; no settings needed. On Vercel it proxies to the API at
+`bookworm-reading-room-api.onrender.com` (set `API_URL` to change that). The
+full guide is in [Bookworm_Backend's DEPLOY.md](https://github.com/Couragenwanduka/Bookworm_Backend/blob/main/DEPLOY.md).
+
 ## Tests
 
 ```bash
