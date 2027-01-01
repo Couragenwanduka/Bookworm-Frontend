@@ -395,6 +395,87 @@ mark.hl.has-note {
   }
 }
 
+/* Reading companion: a side panel on wide screens, a sheet on phones. */
+.companion {
+  position: fixed;
+  z-index: 45;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(420px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), sans-serif;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: companion-in 180ms ease-out;
+}
+@media (max-width: 640px) {
+  .companion {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    height: 78vh;
+  }
+}
+@keyframes companion-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  margin-left: 2px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  vertical-align: super;
+  line-height: 1;
+  text-decoration: none;
+}
+.cite.static {
+  vertical-align: baseline;
+  margin-top: 2px;
+}
+.cite:hover {
+  background: var(--amber);
+}
+.companion-dots {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--amber);
+  animation: companion-pulse 1.2s ease-in-out infinite;
+}
+@keyframes companion-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+/* Land cited lines below the reader's sticky header. */
+.prose-book [id^="b"] {
+  scroll-margin-top: 96px;
+}
+.prose-book [id^="b"]:target {
+  background: color-mix(in srgb, var(--amber) 28%, transparent);
+  border-radius: 4px;
+  transition: background 1.5s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

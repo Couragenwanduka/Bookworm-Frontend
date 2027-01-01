@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ChapterText from "@/components/chapter-text";
+import CompanionButton from "@/components/companion-button";
+import CompanionPanel from "@/components/companion-panel";
 import { type Block, getBook, getChapter, parseId } from "@/lib/api";
 import { byline } from "@/lib/look";
 import { softenOpening } from "@/lib/text";
@@ -51,7 +53,7 @@ const Reading = async ({ params }: { params: Params }) => {
           <span className="font-serif font-semibold text-cream">{book.title}</span>
           <span className="hidden sm:inline text-sm"> · {byline(book.authors)}</span>
         </p>
-        <span />
+        <CompanionButton />
       </header>
 
       <main className="flex-1 px-3 sm:px-6 pb-10">
@@ -91,6 +93,11 @@ const Reading = async ({ params }: { params: Params }) => {
           </nav>
         </article>
       </main>
+
+      <CompanionPanel
+        book={{ id: book.id, title: book.title }}
+        chapter={{ position: chapter.position, title: chapter.title, isFirst: chapter.position === 1 }}
+      />
 
       <footer className="desk sticky bottom-0 px-6 sm:px-10 py-4 flex items-center gap-4 text-sm text-cream/90">
         <span className="tabular-nums">{progress}%</span>

@@ -3,6 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COLORS, type Color, type Highlight, quoteOf, reanchor, segments, spanIn } from "@/lib/anchor";
+import { openCompanion } from "@/lib/companion";
 import { addHighlight, db, live, removeHighlight, savePlace, updateHighlight } from "@/lib/local-db";
 
 export type TextBlock = { id: number; kind: "p" | "h" | "quote"; text: string; first?: boolean };
@@ -177,14 +178,16 @@ const ChapterText = ({ book, chapter, blocks }: Props) => {
         {blocks.map((b) => {
           if (b.kind === "h")
             return (
-              <h3 key={b.id} data-block={b.id}>
+              <h3 key={b.id} id={`b${b.id}`} data-block={b.id}>
                 {renderText(b)}
               </h3>
             );
           if (b.kind === "quote")
             return (
               <blockquote key={b.id}>
-                <p data-block={b.id}>{renderText(b)}</p>
+                <p id={`b${b.id}`} data-block={b.id}>
+                  {renderText(b)}
+                </p>
               </blockquote>
             );
           return (
@@ -235,6 +238,15 @@ const ChapterText = ({ book, chapter, blocks }: Props) => {
           <span className="sep" aria-hidden />
           <button type="button" onClick={() => create("amber", true)}>
             Note
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              openCompanion(draft.anchor.quote.slice(0, 2000));
+              setDraft(null);
+            }}
+          >
+            Ask
           </button>
           <button
             type="button"
