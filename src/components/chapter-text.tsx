@@ -3,7 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COLORS, type Color, type Highlight, quoteOf, reanchor, segments, spanIn } from "@/lib/anchor";
-import { addHighlight, db, removeHighlight, savePlace, updateHighlight } from "@/lib/local-db";
+import { addHighlight, db, live, removeHighlight, savePlace, updateHighlight } from "@/lib/local-db";
 
 export type TextBlock = { id: number; kind: "p" | "h" | "quote"; text: string; first?: boolean };
 
@@ -40,7 +40,7 @@ const ChapterText = ({ book, chapter, blocks }: Props) => {
   const textById = useMemo(() => new Map(blocks.map((b) => [b.id, b.text])), [blocks]);
 
   const stored = useLiveQuery(
-    () => db.highlights.where("[bookId+chapter]").equals([book.id, chapter.position]).toArray(),
+    () => db.highlights.where("[bookId+chapter]").equals([book.id, chapter.position]).filter(live).toArray(),
     [book.id, chapter.position],
   );
 

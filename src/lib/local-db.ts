@@ -19,10 +19,20 @@ export type Place = {
 /** A book's title, kept with highlights so the notebook can show it offline. */
 export type BookLabel = { bookId: number; title: string; authors: string[] };
 
+/** The signed-in account, as last confirmed by the server. */
+export type Account = { id: number; email: string; name: string };
+
+/** Small key-value records: the account and sync bookkeeping. */
+export type Meta =
+  | { key: "account"; value: Account }
+  | { key: "pushedAt"; value: number }
+  | { key: "cursor"; value: string };
+
 class LocalDB extends Dexie {
   highlights!: EntityTable<Highlight, "id">;
   places!: EntityTable<Place, "bookId">;
   books!: EntityTable<BookLabel, "bookId">;
+  meta!: EntityTable<Meta, "key">;
 
   constructor() {
     super("bookworm");
@@ -31,6 +41,7 @@ class LocalDB extends Dexie {
       places: "bookId, updatedAt",
       books: "bookId",
     });
+    this.version(2).stores({ meta: "key" });
   }
 }
 
@@ -38,6 +49,13 @@ export const db = new LocalDB();
 
 function newId(): string {
   return crypto.randomUUID();
+}
+
+let onChange: () => void = () => {};
+
+/** Lets the sync agent hear about local edits. */
+export function setChangeListener(fn: () => void) {
+  onChange = fn;
 }
 
 export async function addHighlight(
@@ -52,15 +70,24 @@ export async function addHighlight(
     await db.highlights.add(h);
     await db.books.put(book);
   });
+  onChange();
   return h;
 }
 
-export function updateHighlight(id: string, change: Partial<Pick<Highlight, "color" | "note">>) {
-  return db.highlights.update(id, { ...change, updatedAt: Date.now() });
+export async function updateHighlight(id: string, change: Partial<Pick<Highlight, "color" | "note">>) {
+  await db.highlights.update(id, { ...change, updatedAt: Date.now() });
+  onChange();
 }
 
-export function removeHighlight(id: string) {
-  return db.highlights.delete(id);
+/** Marks a highlight removed. The row stays as a tombstone until it syncs. */
+export async function removeHighlight(id: string) {
+  const now = Date.now();
+  await db.highlights.update(id, { deletedAt: now, updatedAt: now });
+  onChange();
+}
+
+export function live(h: Highlight): boolean {
+  return h.deletedAt === undefined;
 }
 
 export function savePlace(place: Omit<Place, "updatedAt">) {

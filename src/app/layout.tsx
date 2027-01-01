@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Literata } from "next/font/google";
+import SyncAgent from "@/components/sync-agent";
 import "./globals.css";
 
 const literata = Literata({
@@ -21,7 +22,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${literata.variable} ${dmSans.variable} h-full antialiased`}>
-      <body className="wall min-h-full flex flex-col">{children}</body>
+      <body className="wall min-h-full flex flex-col">
+        <SyncAgent />
+        {children}
+      </body>
     </html>
   );
 }

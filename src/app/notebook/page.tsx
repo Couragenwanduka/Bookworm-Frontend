@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Notebook from "@/components/notebook";
+import Notebook, { NotebookFootnote } from "@/components/notebook";
 import TopBar from "@/components/top-bar";
 
 export const metadata: Metadata = { title: "Notebook" };
@@ -12,7 +12,7 @@ const NotebookPage = () => (
         <p className="text-sm uppercase tracking-[0.2em] text-amber">Your notebook</p>
         <h1 className="font-serif text-4xl font-semibold mt-2 mb-8">Lines worth keeping</h1>
         <Notebook />
-        <p className="text-sm text-sky/80 mt-6">Saved on this device. Signing in to keep them everywhere is coming.</p>
+        <NotebookFootnote />
       </section>
     </main>
   </>

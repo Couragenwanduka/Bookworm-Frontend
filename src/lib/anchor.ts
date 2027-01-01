@@ -24,6 +24,8 @@ export type Highlight = Anchor & {
   note: string;
   createdAt: number;
   updatedAt: number;
+  /** Set when removed; kept so the removal can sync to other devices. */
+  deletedAt?: number;
 };
 
 export type Span = { from: number; to: number; highlight: Highlight };

@@ -4,7 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
 import { useState } from "react";
 import type { Highlight } from "@/lib/anchor";
-import { type BookLabel, db } from "@/lib/local-db";
+import { type BookLabel, db, live } from "@/lib/local-db";
 import { byline } from "@/lib/look";
 
 type Group = { book: BookLabel; items: Highlight[] };
@@ -30,7 +30,7 @@ function group(highlights: Highlight[], books: BookLabel[]): Group[] {
 
 const Notebook = () => {
   const data = useLiveQuery(async () => {
-    const [highlights, books] = await Promise.all([db.highlights.toArray(), db.books.toArray()]);
+    const [highlights, books] = await Promise.all([db.highlights.filter(live).toArray(), db.books.toArray()]);
     return group(highlights, books);
   });
   const [only, setOnly] = useState<"all" | "notes">("all");
@@ -108,6 +108,23 @@ const Notebook = () => {
         })}
       </div>
     </div>
+  );
+};
+
+/** Says where the notes live: this device only, or the account. */
+export const NotebookFootnote = () => {
+  const row = useLiveQuery(() => db.meta.get("account"));
+  if (row?.key === "account") {
+    return <p className="text-sm text-sky/80 mt-6">Saved to your account and synced across your devices.</p>;
+  }
+  return (
+    <p className="text-sm text-sky/80 mt-6">
+      Saved on this device only.{" "}
+      <Link href="/signup" className="text-amber underline">
+        Create an account
+      </Link>{" "}
+      to keep them everywhere.
+    </p>
   );
 };
 
