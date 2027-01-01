@@ -555,6 +555,136 @@ mark.hl.has-note {
   color: var(--ink);
 }
 
+/* Loading states: shimmering ghosts in the shape of the real thing */
+.ghost {
+  position: relative;
+  overflow: hidden;
+  background: #e6d6b6;
+}
+.ghost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 250, 238, 0.55) 50%, transparent 80%);
+  animation: ghost-sweep 1.8s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+.on-wall .ghost,
+.case:not(.light) .ghost {
+  background: rgba(255, 255, 255, 0.07);
+}
+.on-wall .ghost::after,
+.case:not(.light) .ghost::after {
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 225, 170, 0.1) 50%, transparent 80%);
+}
+.sheet .ghost {
+  background: #e6d6b6;
+}
+.case.light .ghost,
+.aisle .ghost {
+  background: rgba(120, 84, 38, 0.16);
+}
+.sheet .ghost::after {
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 252, 245, 0.7) 50%, transparent 80%);
+}
+.ghost-cover {
+  border-radius: 3px 8px 8px 3px;
+  box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.06);
+}
+.ghost-spine {
+  border-radius: 3px 3px 1px 1px;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.08);
+}
+@keyframes ghost-sweep {
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Fade in late, so quick loads flash nothing; reassure on long waits */
+.loading-in {
+  animation: loading-in 0.35s ease 0.25s both;
+}
+@keyframes loading-in {
+  from {
+    opacity: 0;
+  }
+}
+.loading-slow {
+  animation: loading-show 0.6s ease 8s both;
+}
+@keyframes loading-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A little open book whose pages turn */
+.page-turn {
+  position: relative;
+  display: inline-block;
+  perspective: 240px;
+  filter: drop-shadow(0 6px 10px rgba(60, 40, 10, 0.18));
+}
+.pt-page {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(transparent 0 18%, rgba(140, 95, 22, 0.28) 18% 22%, transparent 22% 30%) 18% 24% / 64% 56% no-repeat,
+    #fffcf5;
+  border: 1px solid #e6d8bb;
+}
+.pt-left {
+  left: 0;
+  border-radius: 4px 0 0 4px;
+  border-right: none;
+}
+.pt-right,
+.pt-flip {
+  left: 50%;
+  border-radius: 0 4px 4px 0;
+}
+.pt-flip {
+  transform-origin: left center;
+  animation: page-flip 1.6s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+  background-color: #fbf2df;
+}
+.pt-flip-2 {
+  animation-delay: 0.8s;
+}
+.page-turn.on-wall .pt-page {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+@keyframes page-flip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  55%,
+  100% {
+    transform: rotateY(-180deg);
+    filter: brightness(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost::after,
+  .pt-flip {
+    animation: none;
+  }
+  .pt-flip-2 {
+    display: none;
+  }
+  .loading-in {
+    animation-duration: 0.01s;
+  }
+}
+
 /* Reading size, chosen in settings */
 html[data-text="s"] {
   --reading-size: 1rem;
@@ -868,20 +998,6 @@ html[data-text="l"] {
 }
 .cite:hover {
   background: var(--amber);
-}
-.companion-dots {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  border-radius: 999px;
-  background: var(--amber);
-  animation: companion-pulse 1.2s ease-in-out infinite;
-}
-@keyframes companion-pulse {
-  50% {
-    opacity: 0.3;
-  }
 }
 /* Land cited lines below the reader's sticky header. */
 .prose-book [id^="b"] {

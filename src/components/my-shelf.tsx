@@ -10,6 +10,7 @@ import { matches } from "@/lib/rooms";
 import Cover from "./cover";
 import Icon from "./icons";
 import ShareShelf from "./share-shelf";
+import { ShelfSkeleton } from "./loading";
 
 type Row = { book: Book; place?: Place };
 
@@ -23,7 +24,7 @@ const MyShelf = ({ books }: { books: Book[] }) => {
   const [pickedId, setPickedId] = useState<number | null>(null);
 
   if (places === undefined || saved === undefined)
-    return <p className="text-muted">Dusting the shelves…</p>;
+    return <ShelfSkeleton />;
 
   const byId = new Map(books.map((b) => [b.id, b]));
   const placeOf = new Map(places.map((p) => [p.bookId, p]));

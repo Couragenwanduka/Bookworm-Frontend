@@ -8,6 +8,7 @@ import { type BookLabel, db, live } from "@/lib/local-db";
 import { byline } from "@/lib/look";
 import { toMarkdown } from "@/lib/notebook-export";
 import Icon from "./icons";
+import { NotebookSkeleton } from "./loading";
 
 type Group = { book: BookLabel; items: Highlight[] };
 type Filter = "all" | "lines" | "notes";
@@ -66,7 +67,7 @@ const Notebook = () => {
   const [bookId, setBookId] = useState<number | null>(null);
   const titles = useChapterTitles(data?.map((g) => g.book.bookId) ?? []);
 
-  if (data === undefined) return <p className="text-muted">Opening your notebook…</p>;
+  if (data === undefined) return <NotebookSkeleton />;
 
   const total = data.reduce((n, g) => n + g.items.length, 0);
   const notes = data.reduce((n, g) => n + g.items.filter((h) => h.note).length, 0);

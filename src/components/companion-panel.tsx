@@ -5,6 +5,7 @@ import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { type Answer, askCompanion, closeCompanion, getAllowance, openCompanion, takeArrival, useCompanionPanel } from "@/lib/companion";
 import { db } from "@/lib/local-db";
+import { PageTurn } from "./loading";
 
 type Props = {
   book: { id: number; title: string };
@@ -152,8 +153,8 @@ const CompanionPanel = ({ book, chapter }: Props) => {
                   <p className="font-medium text-[15px] mb-2">The story so far</p>
                 )}
                 {e.status === "loading" && (
-                  <p className="text-sm text-muted" role="status">
-                    <span className="companion-dots" aria-hidden />
+                  <p className="flex items-center gap-3 text-sm text-muted" role="status">
+                    <PageTurn size={30} />
                     {slow ? "Still reading. Long books take a little longer." : "Reading back through the chapters…"}
                   </p>
                 )}

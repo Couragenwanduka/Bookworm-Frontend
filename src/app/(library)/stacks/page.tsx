@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Stacks from "@/components/stacks";
 import { getBooks } from "@/lib/api";
+import { StacksSkeleton } from "@/components/loading";
 
 export const metadata: Metadata = { title: "Browse the stacks" };
 
@@ -12,7 +13,7 @@ const Load = async ({ searchParams }: { searchParams: PageProps<"/stacks">["sear
 };
 
 const StacksPage = ({ searchParams }: PageProps<"/stacks">) => (
-  <Suspense fallback={<p className="text-muted">Walking to the stacks…</p>}>
+  <Suspense fallback={<StacksSkeleton />}>
     <Load searchParams={searchParams} />
   </Suspense>
 );

@@ -10,6 +10,7 @@ import { byline, lookFor } from "@/lib/look";
 import { roomsFor } from "@/lib/rooms";
 import Cover from "./cover";
 import Icon from "./icons";
+import { RoomSkeleton } from "./loading";
 
 const WORDS_PER_PAGE = 275;
 
@@ -102,6 +103,9 @@ const ReadingRoom = ({ books }: { books: Book[] }) => {
   const minutesRead = Math.round(monthReads.reduce((n, r) => n + r.words, 0) / 250);
   const hoursLeft = current && currentBook ? Math.max(0, (currentBook.wordCount * (1 - (current.chapter - 1) / current.chapterCount)) / 250 / 60) : 0;
   const titleOf = (id: number) => labels?.find((l) => l.bookId === id)?.title ?? byId.get(id)?.title ?? "A book";
+
+  // Until this device's bookmarks load, show the room's shape, not its empty state.
+  if (places === undefined || saved === undefined) return <RoomSkeleton />;
 
   return (
     <div className="grid xl:grid-cols-[minmax(0,1fr)_320px] gap-7">

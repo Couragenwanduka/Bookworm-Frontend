@@ -6,6 +6,7 @@ import Cover from "@/components/cover";
 import TopBar from "@/components/top-bar";
 import { getSharedShelf } from "@/lib/api";
 import { byline } from "@/lib/look";
+import { SharedShelfSkeleton } from "@/components/loading";
 
 type Params = PageProps<"/shelves/[token]">["params"];
 
@@ -77,7 +78,7 @@ const SharedShelfPage = ({ params }: PageProps<"/shelves/[token]">) => (
     <TopBar />
     <main className="flex-1 px-6 sm:px-10 pb-20">
       <section className="max-w-5xl mx-auto pt-10">
-        <Suspense fallback={<p className="text-sky">Opening the bookcase…</p>}>
+        <Suspense fallback={<SharedShelfSkeleton />}>
           <Bookcase params={params} />
         </Suspense>
       </section>

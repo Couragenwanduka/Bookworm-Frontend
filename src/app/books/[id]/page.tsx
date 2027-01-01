@@ -8,6 +8,7 @@ import SaveButton from "@/components/save-button";
 import TopBar from "@/components/top-bar";
 import { getBook, parseId } from "@/lib/api";
 import { byline, firstChapter, readingMinutes } from "@/lib/look";
+import { BookSkeleton } from "@/components/loading";
 
 async function load(raw: string) {
   const id = parseId(raw);
@@ -78,7 +79,7 @@ const BookPage = ({ params }: PageProps<"/books/[id]">) => (
     <TopBar />
     <main className="flex-1 px-6 sm:px-10 pb-20">
       <section className="max-w-4xl mx-auto pt-10">
-        <Suspense fallback={<p className="text-sky">Finding the book…</p>}>
+        <Suspense fallback={<BookSkeleton />}>
           <BookDetails params={params} />
         </Suspense>
       </section>

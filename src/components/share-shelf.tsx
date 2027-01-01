@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { db } from "@/lib/local-db";
 import { type MyShare, type ShelfSnapshot, getMyShare, shareShelves, shareUrl, stopSharing } from "@/lib/share";
 import Icon from "./icons";
+import { PageTurn } from "./loading";
 
 /** "Share my shelf": a private link to a read-only copy of the bookcase. */
 const ShareShelf = ({ shelves }: { shelves: ShelfSnapshot[] }) => {
@@ -110,7 +111,7 @@ const ShareShelf = ({ shelves }: { shelves: ShelfSnapshot[] }) => {
               </Link>
             </>
           ) : share === undefined ? (
-            <p className="text-sm text-muted">Checking your link…</p>
+            <div className="flex items-center gap-3 text-sm text-muted" role="status"><PageTurn size={36} /> Checking your link…</div>
           ) : (
             <>
               <p className="font-serif text-lg font-semibold">{share ? "Your shelf is shared" : "Share your bookcase"}</p>

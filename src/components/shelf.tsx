@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GhostSpines } from "@/components/loading";
 import Spine from "@/components/spine";
 import { getBooks } from "@/lib/api";
 
@@ -28,10 +29,12 @@ const Books = async ({ limit }: { limit?: number }) => {
 };
 
 const Waiting = () => (
-  <div className="bay flex items-end gap-1.5 h-[250px]" aria-label="Fetching the shelf">
-    {[210, 230, 200, 222].map((h, i) => (
-      <span key={i} className="block w-11 rounded-sm bg-white/5" style={{ height: h }} />
-    ))}
+  <div className="bay loading-in" role="status">
+    <span className="sr-only">Fetching the shelf</span>
+    <div className="flex items-end gap-1.5 min-h-[250px] pt-4 overflow-hidden" aria-hidden>
+      <span className="bookend mr-2" />
+      <GhostSpines count={12} />
+    </div>
   </div>
 );
 

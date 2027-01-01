@@ -10,6 +10,7 @@ import ReadAloud from "@/components/read-aloud";
 import { type Block, getBook, getChapter, parseId } from "@/lib/api";
 import { byline } from "@/lib/look";
 import { softenOpening } from "@/lib/text";
+import { ReaderSkeleton } from "@/components/loading";
 
 type Params = PageProps<"/books/[id]/read/[chapter]">["params"];
 
@@ -129,7 +130,7 @@ const Reading = async ({ params }: { params: Params }) => {
 };
 
 const ReaderPage = ({ params }: PageProps<"/books/[id]/read/[chapter]">) => (
-  <Suspense fallback={<p className="p-10 text-sky">Opening the book…</p>}>
+  <Suspense fallback={<ReaderSkeleton />}>
     <Reading params={params} />
   </Suspense>
 );
