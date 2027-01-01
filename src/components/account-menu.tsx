@@ -67,7 +67,7 @@ const AccountMenu = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
         className={`flex items-center gap-2 rounded-full pl-1 pr-3 py-1 ${light ? "hover:bg-amber-soft" : "hover:bg-white/10"}`}
       >
         <span className="grid place-items-center w-9 h-9 rounded-full bg-amber-soft text-amber-ink text-sm font-semibold">{initial}</span>
-        <span className={`hidden sm:inline text-sm max-w-40 truncate ${light ? "text-ink" : "text-cream"}`}>{account.name || account.email}</span>
+        <span className={`acct-name hidden sm:inline text-sm max-w-40 truncate ${light ? "text-ink" : "text-cream"}`}>{account.name || account.email}</span>
         {sync === "syncing" && <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse" aria-hidden />}
       </button>
       {open && (
