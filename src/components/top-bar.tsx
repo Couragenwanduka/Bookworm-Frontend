@@ -16,6 +16,14 @@ const TopBar = ({ children }: { children?: ReactNode }) => (
       </span>
       Bookworm
     </Link>
+    <nav className="flex items-center gap-5 text-sm text-sky ml-4">
+      <Link href="/" className="hover:text-cream">
+        Shelf
+      </Link>
+      <Link href="/notebook" className="hover:text-cream">
+        Notebook
+      </Link>
+    </nav>
     <div className="flex-1" />
     {children}
   </header>

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import ContinueReading from "@/components/continue-reading";
 import Spine from "@/components/spine";
 import TopBar from "@/components/top-bar";
 import { getBooks } from "@/lib/api";
@@ -49,6 +50,8 @@ const Home = () => (
         <p className="text-sky mt-4 max-w-xl">
           Classic books from Project Gutenberg, set in type that is kind to your eyes. Pick a spine to start.
         </p>
+
+        <ContinueReading />
 
         <div className="case mt-12">
           <Suspense fallback={<ShelfWaiting />}>

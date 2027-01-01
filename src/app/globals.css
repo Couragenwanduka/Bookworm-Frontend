@@ -173,7 +173,13 @@ body {
 .prose-book p.first {
   text-indent: 0;
 }
+.prose-book p.first::first-line {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+}
 .prose-book p.first::first-letter {
+  font-variant-caps: normal;
+  letter-spacing: 0;
   float: left;
   font-size: 3.6em;
   line-height: 0.85;
@@ -204,6 +210,189 @@ body {
   background: #b3261e;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Highlights */
+mark.hl {
+  color: inherit;
+  border-radius: 2px;
+  cursor: pointer;
+  box-decoration-break: clone;
+}
+mark.hl-amber {
+  background: rgba(255, 194, 94, 0.5);
+}
+mark.hl-sky {
+  background: rgba(160, 198, 208, 0.6);
+}
+mark.hl-rose {
+  background: rgba(229, 154, 140, 0.5);
+}
+mark.hl.has-note {
+  text-decoration: underline dotted var(--amber-ink);
+  text-underline-offset: 4px;
+}
+
+.hl-toolbar {
+  position: fixed;
+  z-index: 40;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 500 13px var(--font-dm-sans), sans-serif;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.hl-toolbar button:not(.dot) {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.hl-toolbar button:not(.dot):hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.hl-toolbar .sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.dot {
+  width: 22px;
+  height: 22px;
+  margin: 0 3px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+.dot.on {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--card);
+}
+.dot-amber {
+  background: var(--amber);
+}
+.dot-sky {
+  background: var(--sky);
+}
+.dot-rose {
+  background: #e59a8c;
+}
+
+.note-card {
+  position: fixed;
+  z-index: 40;
+  right: 24px;
+  bottom: 84px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), sans-serif;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* A taped index card */
+.index-card {
+  position: relative;
+  padding: 16px 18px;
+  background: repeating-linear-gradient(#fffcf5 0 27px, #e6eef0 27px 28px);
+  border-radius: 3px;
+  box-shadow: 0 4px 10px rgba(107, 74, 34, 0.18);
+}
+.index-card::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 70px;
+  height: 18px;
+  margin-left: -35px;
+  background: rgba(255, 241, 214, 0.85);
+  transform: rotate(-2deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* The notebook: a ring-bound journal with coloured book tabs */
+.journal {
+  position: relative;
+  padding-left: 34px;
+}
+.journal::before {
+  /* the teal cover behind the pages */
+  content: "";
+  position: absolute;
+  inset: -10px -10px -10px 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2f4d55, #243f46);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.45);
+}
+.journal::after {
+  /* the rings */
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 30px;
+  bottom: 30px;
+  width: 30px;
+  background: radial-gradient(circle at 15px 15px, #d9c9a6 0 6px, #8a7658 7px, transparent 8px) 0 0 / 30px 56px repeat-y;
+  z-index: 2;
+}
+.journal-page {
+  position: relative;
+  z-index: 1;
+  padding: 36px 36px 40px 56px;
+  border-radius: 4px 10px 10px 4px;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, transparent 38px, rgba(179, 38, 30, 0.35) 38px 40px, transparent 40px),
+    repeating-linear-gradient(#fbf4e6 0 31px, #e6eef0 31px 32px);
+  min-height: 420px;
+}
+.journal-tabs {
+  position: absolute;
+  z-index: 0;
+  right: -42px;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.journal-tabs a {
+  writing-mode: vertical-rl;
+  max-height: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 12px 6px 12px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+}
+.quote-amber {
+  box-shadow: inset 4px 0 0 var(--amber);
+  padding-left: 12px;
+}
+.quote-sky {
+  box-shadow: inset 4px 0 0 var(--sky);
+  padding-left: 12px;
+}
+.quote-rose {
+  box-shadow: inset 4px 0 0 #e59a8c;
+  padding-left: 12px;
+}
+@media (max-width: 640px) {
+  .journal-tabs {
+    display: none;
+  }
+  .journal-page {
+    padding: 28px 20px 32px 48px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

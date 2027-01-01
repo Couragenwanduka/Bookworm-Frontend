@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import ChapterText from "@/components/chapter-text";
 import { type Block, getBook, getChapter, parseId } from "@/lib/api";
 import { byline } from "@/lib/look";
 import { softenOpening } from "@/lib/text";
@@ -61,22 +62,16 @@ const Reading = async ({ params }: { params: Params }) => {
             ❦
           </p>
 
-          <div className="prose-book">
-            {blocks.map((b, i) => {
-              if (b.kind === "h") return <h3 key={b.id}>{b.text}</h3>;
-              if (b.kind === "quote")
-                return (
-                  <blockquote key={b.id}>
-                    <p>{b.text}</p>
-                  </blockquote>
-                );
-              return (
-                <p key={b.id} id={`b${b.id}`} className={i === firstP ? "first" : undefined}>
-                  {i === firstP ? softenOpening(b.text) : b.text}
-                </p>
-              );
-            })}
-          </div>
+          <ChapterText
+            book={{ id: book.id, title: book.title, authors: book.authors }}
+            chapter={{ position: chapter.position, title: chapter.title, chapterCount: chapter.chapterCount }}
+            blocks={blocks.map((b, i) => ({
+              id: b.id,
+              kind: b.kind,
+              text: i === firstP ? softenOpening(b.text) : b.text,
+              first: i === firstP || undefined,
+            }))}
+          />
 
           <nav className="flex justify-between gap-4 mt-14 pt-6 border-t border-[#e0d2b4] font-sans text-sm">
             {prev ? (
