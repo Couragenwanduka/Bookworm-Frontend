@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <g fill="#FFC25E">
+    <path d="M19 19H0A19 19 0 0 1 19 0Z"/>
+    <path d="M21 0H40A19 19 0 0 1 21 19Z"/>
+    <path d="M19 21V40A19 19 0 0 1 0 21Z"/>
+    <path d="M21 40V21A19 19 0 0 1 40 40Z"/>
+  </g>
+</svg>

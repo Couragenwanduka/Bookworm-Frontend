@@ -73,11 +73,7 @@ const BookDetails = async ({ params }: { params: PageProps<"/books/[id]">["param
 
 const BookPage = ({ params }: PageProps<"/books/[id]">) => (
   <>
-    <TopBar>
-      <Link href="/" className="text-sm text-sky hover:text-cream">
-        Back to the reading room
-      </Link>
-    </TopBar>
+    <TopBar />
     <main className="flex-1 px-6 sm:px-10 pb-20">
       <section className="max-w-4xl mx-auto pt-10">
         <Suspense fallback={<p className="text-sky">Finding the book…</p>}>
