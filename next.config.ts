@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
   },
+  // Real book covers come from Project Gutenberg.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "www.gutenberg.org", pathname: "/cache/epub/**" }],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

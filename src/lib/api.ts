@@ -72,3 +72,15 @@ export function parseId(raw: string): number | null {
   const n = Number(raw);
   return n > 0 ? n : null;
 }
+
+export type SharedShelf = {
+  displayName: string;
+  updatedAt: string;
+  shelves: { label: string; books: Book[] }[];
+};
+
+/** A bookcase someone shared by link, or null if the link no longer works. */
+export async function getSharedShelf(token: string): Promise<SharedShelf | null> {
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return null;
+  return get<SharedShelf>(`/api/shelves/${token}`);
+}

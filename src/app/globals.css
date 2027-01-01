@@ -510,6 +510,51 @@ mark.hl.has-note {
   }
 }
 
+/* Read aloud: the paragraph being spoken, and the player */
+.prose-book .speaking {
+  background: rgba(255, 194, 94, 0.2);
+  box-shadow:
+    -12px 0 0 rgba(255, 194, 94, 0.2),
+    12px 0 0 rgba(255, 194, 94, 0.2);
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+.listen-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 10px 8px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.listen-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--sky);
+}
+.listen-btn:hover {
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.08);
+}
+.listen-btn.main {
+  width: 42px;
+  height: 42px;
+  background: var(--amber);
+  color: var(--ink);
+}
+
 /* Reading size, chosen in settings */
 html[data-text="s"] {
   --reading-size: 1rem;

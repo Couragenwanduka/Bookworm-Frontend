@@ -1,6 +1,7 @@
 "use client";
 
 import { openCompanion, useCompanionPanel } from "@/lib/companion";
+import Icon from "./icons";
 
 const CompanionButton = () => {
   const { open } = useCompanionPanel();
@@ -9,9 +10,10 @@ const CompanionButton = () => {
       type="button"
       aria-expanded={open}
       onClick={() => openCompanion()}
-      className="justify-self-end rounded-lg border border-white/20 px-3 py-1.5 text-sm text-cream hover:bg-white/10"
+      className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-sm text-cream hover:bg-white/10"
     >
-      <span aria-hidden>✦ </span>Companion
+      <Icon name="sparkles" size={17} />
+      <span className="hidden sm:inline">Companion</span>
     </button>
   );
 };

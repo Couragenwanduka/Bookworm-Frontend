@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Cover from "@/components/cover";
 import Icon from "@/components/icons";
 import SaveButton from "@/components/save-button";
 import TopBar from "@/components/top-bar";
 import { getBook, parseId } from "@/lib/api";
-import { byline, firstChapter, lookFor, readingMinutes } from "@/lib/look";
+import { byline, firstChapter, readingMinutes } from "@/lib/look";
 
 async function load(raw: string) {
   const id = parseId(raw);
@@ -23,17 +24,12 @@ export async function generateMetadata({ params }: PageProps<"/books/[id]">): Pr
 
 const BookDetails = async ({ params }: { params: PageProps<"/books/[id]">["params"] }) => {
   const { book, chapters } = await load((await params).id);
-  const look = lookFor(book.id, book.wordCount);
   const firstReal = firstChapter(chapters);
 
   return (
     <div className="grid gap-12 md:grid-cols-[260px_1fr] items-start">
-      <div
-        className="face w-[220px] h-[320px] mx-auto md:mx-0"
-        style={{ background: look.background, color: look.color }}
-      >
-        <b className="text-2xl leading-tight">{book.title}</b>
-        <small className="font-sans text-sm opacity-85">{byline(book.authors)}</small>
+      <div className="mx-auto md:mx-0">
+        <Cover book={book} width={220} height={320} priority />
       </div>
 
       <div>

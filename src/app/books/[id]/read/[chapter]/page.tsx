@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import ChapterText from "@/components/chapter-text";
 import CompanionButton from "@/components/companion-button";
 import CompanionPanel from "@/components/companion-panel";
+import Icon from "@/components/icons";
+import ReadAloud from "@/components/read-aloud";
 import { type Block, getBook, getChapter, parseId } from "@/lib/api";
 import { byline } from "@/lib/look";
 import { softenOpening } from "@/lib/text";
@@ -46,14 +48,21 @@ const Reading = async ({ params }: { params: Params }) => {
   return (
     <>
       <header className="relative z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 sm:px-8 h-16 text-sky">
-        <Link href={`/books/${book.id}`} className="text-sm hover:text-cream">
-          ← Contents
+        <Link
+          href={`/books/${book.id}`}
+          className="justify-self-start inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-sm text-cream hover:bg-white/10"
+        >
+          <Icon name="contents" size={17} />
+          <span className="hidden sm:inline">Contents</span>
         </Link>
         <p className="text-center truncate">
           <span className="font-serif font-semibold text-cream">{book.title}</span>
           <span className="hidden sm:inline text-sm"> · {byline(book.authors)}</span>
         </p>
-        <CompanionButton />
+        <div className="justify-self-end flex items-center gap-2">
+          <ReadAloud nextHref={next ? `/books/${book.id}/read/${next}` : null} />
+          <CompanionButton />
+        </div>
       </header>
 
       <main className="flex-1 px-3 sm:px-6 pb-10">

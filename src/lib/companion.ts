@@ -24,10 +24,15 @@ export async function askCompanion(bookId: number, chapter: number, body: Body):
   } catch {
     return { ok: false, message: "We could not reach Bookworm. Check your connection and try again." };
   }
-  const data = (await res.json().catch(() => ({}))) as Partial<{ answer: Answer; remaining: number; covers: string; error: string }>;
+  const data = (await res.json().catch(() => ({}))) as Partial<{ answer: Answer; remaining: number; covers: string; error: string; code: string }>;
   if (res.status === 401) return { ok: false, signedOut: true, message: "Sign in to use the reading companion." };
   if (!res.ok || !data.answer) {
-    return { ok: false, message: data.error ?? "The companion is not available right now. Try again in a moment." };
+    const message = data.error ?? "The companion is not available right now. Try again in a moment.";
+    // The server has no Claude sign-in: tell whoever runs this Bookworm how to fix it.
+    if (data.code === "not_configured") {
+      return { ok: false, message: `${message} If this is your Bookworm, sign the API in with “ant auth login” (or set ANTHROPIC_API_KEY) and restart it.` };
+    }
+    return { ok: false, message };
   }
   return { ok: true, answer: data.answer, remaining: data.remaining ?? 0, covers: data.covers ?? "" };
 }
