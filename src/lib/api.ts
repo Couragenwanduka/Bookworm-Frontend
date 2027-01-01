@@ -32,7 +32,9 @@ export type Chapter = ChapterInfo & {
   blocks: Block[];
 };
 
-const API_URL = process.env.API_URL ?? "http://127.0.0.1:8080";
+const API_URL =
+  process.env.API_URL ??
+  (process.env.VERCEL ? "https://bookworm-reading-room-api.onrender.com" : "http://127.0.0.1:8080");
 
 /**
  * Fetches JSON from the API. A 404 comes back as null rather than an error:

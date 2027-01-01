@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
-const API_URL = process.env.API_URL ?? "http://127.0.0.1:8080";
+// On Vercel the API is the Render service; locally it is the Go server.
+const API_URL =
+  process.env.API_URL ??
+  (process.env.VERCEL ? "https://bookworm-reading-room-api.onrender.com" : "http://127.0.0.1:8080");
 
 const nextConfig: NextConfig = {
   // A self-contained server for the Docker image (see Dockerfile).
@@ -9,8 +12,8 @@ const nextConfig: NextConfig = {
   // The browser talks to the Go API through this app, so the session cookie
   // is first-party and no CORS setup is needed.
   experimental: {
-    // Companion answers can take up to two minutes; the default is 30s.
-    proxyTimeout: 150_000,
+    // Companion answers can take up to 100 seconds; the default is 30s.
+    proxyTimeout: 115_000,
   },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
