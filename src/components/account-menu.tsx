@@ -15,7 +15,8 @@ const STATE_TEXT: Record<SyncState, string> = {
   error: "Could not sync just now. We will try again.",
 };
 
-const AccountMenu = () => {
+const AccountMenu = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
+  const light = tone === "light";
   const row = useLiveQuery(() => db.meta.get("account"));
   const account = row?.key === "account" ? row.value : undefined;
   const [open, setOpen] = useState(false);
@@ -43,14 +44,18 @@ const AccountMenu = () => {
   if (row === undefined && account === undefined) {
     // Still reading IndexedDB, or signed out.
     return (
-      <Link href="/signin" className="text-sm rounded-lg border border-white/20 px-3 py-1.5 text-cream hover:bg-white/10">
+      <Link
+        href="/signin"
+        className={`text-sm rounded-lg border px-3 py-1.5 ${light ? "border-line text-ink bg-card hover:bg-amber-soft" : "border-white/20 text-cream hover:bg-white/10"}`}
+      >
         Sign in
       </Link>
     );
   }
   if (!account) return null;
 
-  const initial = (account.name || account.email).trim()[0]?.toUpperCase() ?? "?";
+  const words = (account.name || account.email.split("@")[0]).trim().split(/\s+/);
+  const initial = (words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 1)).toUpperCase() || "?";
 
   return (
     <div className="relative" ref={box}>
@@ -59,10 +64,10 @@ const AccountMenu = () => {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 hover:bg-white/10"
+        className={`flex items-center gap-2 rounded-full pl-1 pr-3 py-1 ${light ? "hover:bg-amber-soft" : "hover:bg-white/10"}`}
       >
-        <span className="grid place-items-center w-8 h-8 rounded-full bg-amber-soft text-amber-ink font-semibold">{initial}</span>
-        <span className="hidden sm:inline text-sm text-cream max-w-40 truncate">{account.name || account.email}</span>
+        <span className="grid place-items-center w-9 h-9 rounded-full bg-amber-soft text-amber-ink text-sm font-semibold">{initial}</span>
+        <span className={`hidden sm:inline text-sm max-w-40 truncate ${light ? "text-ink" : "text-cream"}`}>{account.name || account.email}</span>
         {sync === "syncing" && <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse" aria-hidden />}
       </button>
       {open && (
@@ -73,6 +78,12 @@ const AccountMenu = () => {
               {STATE_TEXT[sync]}
             </p>
           </div>
+          <Link role="menuitem" href="/room" className="block rounded-lg px-3 py-2 text-sm hover:bg-amber-soft" onClick={() => setOpen(false)}>
+            Reading room
+          </Link>
+          <Link role="menuitem" href="/settings" className="block rounded-lg px-3 py-2 text-sm hover:bg-amber-soft" onClick={() => setOpen(false)}>
+            Settings
+          </Link>
           <Link role="menuitem" href="/notebook" className="block rounded-lg px-3 py-2 text-sm hover:bg-amber-soft" onClick={() => setOpen(false)}>
             Notebook
           </Link>

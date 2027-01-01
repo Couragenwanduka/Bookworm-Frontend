@@ -56,6 +56,28 @@ export function openCompanion(passage = "") {
   set({ open: true, passage, nonce: panel.nonce + 1 });
 }
 
+const ARRIVAL = "bw-companion-on-arrival";
+
+/** Asks the next reader page to open the companion and start a recap. */
+export function openCompanionOnArrival(kind: "recap") {
+  try {
+    sessionStorage.setItem(ARRIVAL, kind);
+  } catch {
+    // Private mode: the reader opens without the panel.
+  }
+}
+
+/** Reads and clears a request left by openCompanionOnArrival. */
+export function takeArrival(): "recap" | null {
+  try {
+    const v = sessionStorage.getItem(ARRIVAL);
+    sessionStorage.removeItem(ARRIVAL);
+    return v === "recap" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 export function closeCompanion() {
   set({ ...panel, open: false });
 }

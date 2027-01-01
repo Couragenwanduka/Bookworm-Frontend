@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Icon from "@/components/icons";
+import SaveButton from "@/components/save-button";
 import TopBar from "@/components/top-bar";
 import { getBook, parseId } from "@/lib/api";
 import { byline, firstChapter, lookFor, readingMinutes } from "@/lib/look";
@@ -42,14 +44,18 @@ const BookDetails = async ({ params }: { params: PageProps<"/books/[id]">["param
           {chapters.length} chapters · about {Math.round(readingMinutes(book.wordCount) / 60)} hours of reading
         </p>
 
-        {firstReal && (
-          <Link
-            href={`/books/${book.id}/read/${firstReal.position}`}
-            className="inline-flex items-center gap-2 mt-6 rounded-xl bg-amber text-ink font-medium px-5 py-3 hover:brightness-105"
-          >
-            Start reading
-          </Link>
-        )}
+        <div className="flex flex-wrap gap-3 mt-6">
+          {firstReal && (
+            <Link
+              href={`/books/${book.id}/read/${firstReal.position}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-amber text-ink font-medium px-5 py-3 hover:brightness-105"
+            >
+              <Icon name="book-open" size={18} />
+              Start reading
+            </Link>
+          )}
+          <SaveButton book={{ id: book.id, title: book.title, authors: book.authors }} />
+        </div>
 
         <h2 className="font-serif text-xl font-semibold mt-12 mb-3">Contents</h2>
         <ol className="divide-y divide-white/10 border-y border-white/10">

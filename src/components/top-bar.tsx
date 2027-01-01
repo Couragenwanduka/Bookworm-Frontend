@@ -10,8 +10,11 @@ const TopBar = ({ children, hideAccount }: { children?: ReactNode; hideAccount?:
       Bookworm
     </Link>
     <nav className="flex items-center gap-5 text-sm text-sky ml-4">
-      <Link href="/shelf" className="hover:text-cream">
-        Shelf
+      <Link href="/room" className="hover:text-cream hidden sm:inline">
+        Reading room
+      </Link>
+      <Link href="/stacks" className="hover:text-cream">
+        Stacks
       </Link>
       <Link href="/notebook" className="hover:text-cream">
         Notebook

@@ -5,7 +5,7 @@
 // change since the last cursor. Only one sync runs at a time.
 
 import type { Highlight } from "./anchor";
-import { type Account, type BookLabel, db } from "./local-db";
+import { type Account, type BookLabel, clearDevice, db } from "./local-db";
 import { type WireHighlight, batches, fromWire, toApply, toPush, toWire } from "./sync-rules";
 
 export type SyncState = "idle" | "syncing" | "offline" | "error";
@@ -149,10 +149,6 @@ export async function pushAndForget() {
     // Signing out still goes ahead; unsent notes stay on this device.
     return false;
   }
-  await db.transaction("rw", [db.highlights, db.places, db.meta], async () => {
-    await db.highlights.clear();
-    await db.places.clear();
-    await db.meta.clear();
-  });
+  await clearDevice();
   return true;
 }

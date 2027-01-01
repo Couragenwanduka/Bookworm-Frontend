@@ -87,7 +87,7 @@ const Home = () => (
               <p className="text-sm uppercase tracking-[0.2em] text-amber">On the shelf</p>
               <h2 className="font-serif text-3xl font-semibold mt-2">Pick a spine to start</h2>
             </div>
-            <Link href="/shelf" className="text-sm text-sky hover:text-cream whitespace-nowrap">
+            <Link href="/stacks" className="text-sm text-sky hover:text-cream whitespace-nowrap">
               See the whole library →
             </Link>
           </div>

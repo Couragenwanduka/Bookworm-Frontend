@@ -30,7 +30,7 @@ const AuthForm = ({ mode }: { mode: Mode }) => {
       setError(res.message);
       return;
     }
-    router.push("/");
+    router.push("/room");
     router.refresh();
   };
 

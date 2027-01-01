@@ -18,13 +18,13 @@ const HeroActions = () => {
           Back to {place.bookTitle}
         </Link>
       ) : (
-        <Link href="/shelf" className="rounded-xl bg-amber text-ink font-medium px-5 py-3 hover:brightness-105">
+        <Link href="/stacks" className="rounded-xl bg-amber text-ink font-medium px-5 py-3 hover:brightness-105">
           Open the library
         </Link>
       )}
       {place ? (
-        <Link href="/shelf" className="rounded-xl border border-white/25 text-cream px-5 py-3 hover:bg-white/10">
-          Browse the shelf
+        <Link href="/room" className="rounded-xl border border-white/25 text-cream px-5 py-3 hover:bg-white/10">
+          Your reading room
         </Link>
       ) : account?.key !== "account" ? (
         <Link href="/signup" className="rounded-xl border border-white/25 text-cream px-5 py-3 hover:bg-white/10">

@@ -1,6 +1,6 @@
 "use client";
 
-import { type Account, db } from "./local-db";
+import { type Account, clearDevice, db } from "./local-db";
 import { pushAndForget, syncNow } from "./sync";
 
 type AuthResult = { ok: true } | { ok: false; message: string };
@@ -30,11 +30,7 @@ async function signedIn(user: Account) {
   // sign-out): never upload them into this account. Start clean.
   const before = await db.meta.get("account");
   if (before?.key === "account" && before.value.id !== user.id) {
-    await db.transaction("rw", [db.highlights, db.places, db.meta], async () => {
-      await db.highlights.clear();
-      await db.places.clear();
-      await db.meta.clear();
-    });
+    await clearDevice();
   }
   await db.meta.put({ key: "account", value: { id: user.id, email: user.email, name: user.name } });
   // Notes made before signing in come along: pushedAt is unset, so all are sent.

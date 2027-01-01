@@ -3,7 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { type Answer, askCompanion, closeCompanion, getAllowance, useCompanionPanel } from "@/lib/companion";
+import { type Answer, askCompanion, closeCompanion, getAllowance, openCompanion, takeArrival, useCompanionPanel } from "@/lib/companion";
 import { db } from "@/lib/local-db";
 
 type Props = {
@@ -80,6 +80,17 @@ const CompanionPanel = ({ book, chapter }: Props) => {
     );
     if (res.ok) setRemaining(res.remaining);
   };
+
+  // Arriving from "Recap so far" in the reading room.
+  const arrivalChecked = useRef(false);
+  useEffect(() => {
+    if (arrivalChecked.current || !signedIn) return;
+    arrivalChecked.current = true;
+    if (takeArrival() === "recap" && !chapter.isFirst) {
+      openCompanion();
+      queueMicrotask(() => void run({ id: nextId.current++, kind: "recap", status: "loading" }));
+    }
+  }, [signedIn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ask = (e: FormEvent) => {
     e.preventDefault();

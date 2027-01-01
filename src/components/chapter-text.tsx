@@ -4,7 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COLORS, type Color, type Highlight, quoteOf, reanchor, segments, spanIn } from "@/lib/anchor";
 import { openCompanion } from "@/lib/companion";
-import { addHighlight, db, live, removeHighlight, savePlace, updateHighlight } from "@/lib/local-db";
+import { addHighlight, db, live, logRead, removeHighlight, savePlace, updateHighlight } from "@/lib/local-db";
 
 export type TextBlock = { id: number; kind: "p" | "h" | "quote"; text: string; first?: boolean };
 
@@ -58,6 +58,7 @@ const ChapterText = ({ book, chapter, blocks }: Props) => {
   }, [stored, order, textById]);
 
   const open = placed.find((h) => h.id === openId) ?? null;
+  const words = useMemo(() => blocks.reduce((n, b) => n + b.text.split(/\s+/).filter(Boolean).length, 0), [blocks]);
 
   useEffect(() => {
     void savePlace({
@@ -67,7 +68,8 @@ const ChapterText = ({ book, chapter, blocks }: Props) => {
       chapterTitle: chapter.title,
       chapterCount: chapter.chapterCount,
     });
-  }, [book.id, book.title, chapter.position, chapter.title, chapter.chapterCount]);
+    void logRead(book.id, chapter.position, words);
+  }, [book.id, book.title, chapter.position, chapter.title, chapter.chapterCount, words]);
 
   const readSelection = useCallback(() => {
     const sel = window.getSelection();
